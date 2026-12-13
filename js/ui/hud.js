@@ -1,9 +1,10 @@
 // Pill số đo sống ở góc trên trái khung thí nghiệm + thông báo nhỏ
 import { S, P, D, isSpring } from '../state.js';
 import { sim, buf, jumpTo, isJumping } from '../physics/engine.js';
+import { ICO } from './icons.js';
 import { fx, fsgn } from '../utils/format.js';
 
-const el = document.getElementById('hud'), tEl = document.getElementById('toast');
+const hud = document.getElementById('hud'), el = document.getElementById('hudC'), hx = document.getElementById('hudX'), tEl = document.getElementById('toast');
 let tt = 0, html = '', editing = false;
 export function toast(msg, ms = 2600) { tEl.textContent = msg; tEl.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => tEl.classList.remove('show'), ms); }
 
@@ -19,6 +20,10 @@ export function updateHud() {
   else cells.push(`<span class="c"><em>s</em><b>${fsgn(q.x * p.L * 100, 1)} cm</b></span>`, `<span class="c"><em>v</em><b>${fsgn(q.v * 100, 1)} cm/s</b></span>`);
   const h = cells.join(''); if (h !== html) { html = h; el.innerHTML = h; }
 }
+// thu gọn / mở pill
+function applyHud() { const m = hud.classList.contains('min'); hx.innerHTML = m ? ICO.pulse : ICO.chev; hx.setAttribute('aria-expanded', String(!m)); hx.title = m ? 'Mở số đo' : 'Thu gọn số đo'; hx.setAttribute('aria-label', hx.title); }
+hx.addEventListener('click', () => { hud.classList.toggle('min'); applyHud(); });
+applyHud();
 // bấm vào t để nhập thời điểm cần nhảy tới
 el.addEventListener('click', e => {
   const c = e.target.closest('#hudT'); if (!c || editing || isJumping()) return;
