@@ -67,7 +67,7 @@ export const M = {
   metal: new THREE.MeshStandardMaterial({ color: 0xaab6c4, metalness: .7, roughness: .32 }),
   dark: new THREE.MeshStandardMaterial({ color: 0x3b4a60, metalness: .5, roughness: .45 }),
   spring: new THREE.MeshStandardMaterial({ color: 0xd9e2ec, metalness: .85, roughness: .26, side: THREE.DoubleSide }),
-  block: new THREE.MeshPhysicalMaterial({ color: 0x7fa3cc, metalness: .25, roughness: .28, clearcoat: .8, clearcoatRoughness: .2 }),
+  block: new THREE.MeshPhysicalMaterial({ color: 0x8fb6e6, metalness: .1, roughness: .35, clearcoat: .6, clearcoatRoughness: .2 }),
   ball: new THREE.MeshPhysicalMaterial({ color: 0xe9eff6, metalness: .55, roughness: .2, clearcoat: 1 }),
   string: new THREE.MeshStandardMaterial({ color: 0x475569, metalness: .1, roughness: .6 }),
   hit: new THREE.MeshBasicMaterial({ visible: false })

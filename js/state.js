@@ -14,7 +14,7 @@ export const S = {
   module: 'sh',          // 'sh' lò xo ngang | 'sv' lò xo đứng | 'pd' con lắc đơn
   mode: 'free',          // 'free' điều hòa | 'damped' tắt dần | 'forced' cưỡng bức
   dim: '2d', view: 'tilt',
-  theme: 'light', running: true, speed: 0.5, sound: true, panel: true,
+  theme: 'light', running: true, speed: 0.5, sound: true, panel: true, gOff: false,
   autoStop: 'none',      // 'none' | 'edge' | 'center' | 'period'
   predict: false,
   down: true,            // lò xo đứng: trục Ox hướng xuống

@@ -4,18 +4,18 @@ import { S, P, D } from '../state.js';
 import { sim, ref, acc, envAmp, dragPend } from '../physics/engine.js';
 import { fx, clamp } from '../utils/format.js';
 
-const HST = 5.0;                                   // chiều cao giá đỡ (đơn vị 3D)
+const HST = 5.0, PZ = -2.2;                                   // chiều cao giá đỡ (đơn vị 3D)
 export const lenFrac3 = L => Math.min(.94, .70 * Math.pow(L, .55));
 export function buildPendulum({ scene, labels, col }) {
   const g = new THREE.Group(); scene.add(g); const p = P(), Lw = HST * lenFrac3(p.L), PIV = V3(0, HST, 0), r = .2 + p.m * .1;
-  const post = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, HST + .3, 20), M.metal); post.position.set(-2.7, (HST + .3) / 2 - .05, 0); post.castShadow = true; g.add(post);
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(.75, .8, .1, 40), M.dark); base.position.set(-2.7, -.05, 0); base.receiveShadow = true; g.add(base);
-  const arm = new THREE.Mesh(new THREE.BoxGeometry(2.9, .12, .12), M.metal); arm.position.set(-1.3, HST + .05, 0); arm.castShadow = true; g.add(arm);
-  const clamp3 = new THREE.Mesh(new THREE.BoxGeometry(.3, .3, .3), M.dark); clamp3.position.set(-2.7, HST + .05, 0); g.add(clamp3);
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, HST + .3, 20), M.metal); post.position.set(0, (HST + .3) / 2 - .05, PZ); post.castShadow = true; g.add(post);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(.75, .8, .1, 40), M.dark); base.position.set(0, -.05, PZ); base.receiveShadow = true; g.add(base);
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(.12, .12, -PZ), M.metal); arm.position.set(0, HST + .05, PZ / 2); arm.castShadow = true; g.add(arm);
+  const clamp3 = new THREE.Mesh(new THREE.BoxGeometry(.3, .3, .3), M.dark); clamp3.position.set(0, HST + .05, PZ); g.add(clamp3);
   const swing = new THREE.Group(); swing.position.copy(PIV); g.add(swing);
   const string = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, Lw, 8), M.string); string.position.y = -Lw / 2; string.castShadow = true; swing.add(string);
   const bob = new THREE.Mesh(new THREE.SphereGeometry(r, 40, 28), M.ball); bob.position.y = -Lw; bob.castShadow = true; swing.add(bob);
-  const hit = new THREE.Mesh(new THREE.SphereGeometry(.7, 12, 10), M.hit); bob.add(hit);
+  const hit = new THREE.Mesh(new THREE.SphereGeometry(.55, 12, 10), M.hit); bob.add(hit);
   const am = Math.min(Math.PI / 2, S.mode === 'forced' ? ref.x : p.a0);
   g.add(mkLine([PIV.clone(), V3(0, HST - Lw - .5, 0)], lineMat(col.mark, .55, true, .08)));
   for (const sg of [-1, 1]) if (S.mode !== 'forced') g.add(mkLine([PIV.clone(), V3((Lw + .3) * Math.sin(sg * am), HST - (Lw + .3) * Math.cos(sg * am), 0)], lineMat(col.x, .5, true, .07)));
@@ -26,7 +26,7 @@ export function buildPendulum({ scene, labels, col }) {
   const vA = mkArrow(col.v), aA = mkArrow(col.a); g.add(vA, aA);
   const lv = labels.add(vecH('v'), 'v'), la = labels.add(vecH('a', 't'), 'a');
   return {
-    group: g, fit: { w: 6.6, h: HST + .9, cx: -.3, cy: HST / 2 - .1 }, hit: [hit], dragY: null,
+    group: g, fit: { w: 6.6, h: HST + .9, cx: 0, cy: HST / 2 - .1 }, hit: [hit], dragY: null,
     update() {
       const th = sim.y; swing.rotation.z = th;
       const bx = Lw * Math.sin(th), by = HST - Lw * Math.cos(th), t = V3(Math.cos(th), Math.sin(th), 0);

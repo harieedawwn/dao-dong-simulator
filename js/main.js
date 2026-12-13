@@ -18,6 +18,7 @@ let r3d = null, loading = false;
 /* ---- khởi tạo trạng thái ---- */
 S.theme = store.get('ddh-theme') === 'dark' ? 'dark' : 'light';
 S.panel = store.get('ddh-panel') ? store.get('ddh-panel') === '1' : innerWidth > 900;
+S.gOff = store.get('ddh-gOff') === '1';
 sfx.load(); sfx.unlock();
 resetSim();
 initTopbar(setDim); initPanel(); initPlaybar(); initFullscreen(); syncGraphs();

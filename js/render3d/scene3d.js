@@ -12,7 +12,7 @@ const COL = {
   light: { bg: 0xf8fafc, ink: 0x0f172a, axis: 0x334155, mark: 0x64748b, v: 0x16a34a, a: 0xef4444, x: 0x2563eb, circle: 0x64748b, drop: 0xef4444 },
   dark: { bg: 0x0b1322, ink: 0xe8eef8, axis: 0xa9b7cc, mark: 0x8aa0c0, v: 0x4ade80, a: 0xfb7185, x: 0x38bdf8, circle: 0x7b8fb0, drop: 0xfb7185 }
 };
-const DIRS = { tilt: [.40, .22, .9], front: [0, .05, 1], top: [0, 1, .001] };
+const DIRS = { tilt: [.40, .22, .9], front: [0, .05, 1], top: [0, 1, .08] };
 const FOV = 30;
 
 export function create(container) {
@@ -24,7 +24,7 @@ export function create(container) {
   const labels = new Labels(overlay);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(FOV, 1, .1, 120);
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true; controls.dampingFactor = .09; controls.minDistance = 3; controls.maxDistance = 40; controls.maxPolarAngle = Math.PI * .5;
+  controls.enableDamping = true; controls.dampingFactor = .09; controls.minDistance = 3; controls.maxDistance = 40; controls.maxPolarAngle = Math.PI * .85;
   try { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .75; pm.dispose(); } catch (e) { /* không có môi trường phản chiếu vẫn vẽ được */ }
   const hemi = new THREE.HemisphereLight(0xffffff, 0x9aa8bb, .55); scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(4, 9, 7); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
@@ -49,7 +49,7 @@ export function create(container) {
     const dir = new THREE.Vector3(...DIRS[S.view]).normalize(), top = S.view === 'top';
     const hh = top ? 3.4 : f.h, d = Math.max(hh / 2 / t, f.w / 2 / (t * asp)) * 1.04 + .6;
     const target = new THREE.Vector3(f.cx, top ? 0 : f.cy, 0), pos = target.clone().addScaledVector(dir, d);
-    camera.up.set(0, top ? 0 : 1, top ? -1 : 0); controls.minPolarAngle = 0;
+    camera.up.set(0, 1, 0);
     if (snap) { camera.position.copy(pos); controls.target.copy(target); controls.update(); tw = null; }
     else tw = { k: 0, fp: camera.position.clone(), tp: pos, ft: controls.target.clone(), tt: target };
     moved = false;

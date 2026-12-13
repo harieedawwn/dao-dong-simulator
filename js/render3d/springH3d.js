@@ -21,7 +21,8 @@ export function buildSpringH({ scene, labels, col }) {
   // lò xo + vật
   const spring = mkSpring(13, .22, .03, 560, 8, M.spring); spring.position.set(WALL_X + .14, Y0, 0); g.add(spring);
   const block = new THREE.Mesh(new THREE.BoxGeometry(.64, .62, .62), M.block); block.castShadow = true; g.add(block);
-  const hit = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.1, 1.1), M.hit); block.add(hit);
+  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(block.geometry), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .55 })); block.add(edges);
+  const hit = new THREE.Mesh(new THREE.BoxGeometry(.78, .78, .78), M.hit); block.add(hit);
   labels.add(mi('m'), 'muted', V3(0, 0, 0)); const lm = labels.list[labels.list.length - 1];
   const vA = mkArrow(col.v), aA = mkArrow(col.a); g.add(vA, aA);
   const lv = labels.add(vecH('v'), 'v'), la = labels.add(vecH('a'), 'a');

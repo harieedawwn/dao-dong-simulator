@@ -16,7 +16,7 @@
 </head>
 <body>
 <header id="top">
-  <h1>THÍ NGHIỆM MÔ PHỎNG DAO ĐỘNG CƠ</h1>
+  <h1 id="ttl"><span>THÍ NGHIỆM MÔ PHỎNG DAO ĐỘNG CƠ</span></h1>
   <div class="tools">
     <div class="seg" id="dimSeg" role="group" aria-label="Chế độ hiển thị">
       <button type="button" data-dim="2d" aria-pressed="true">2D</button>
@@ -29,16 +29,16 @@
     </div>
     <button type="button" class="btn icon" id="btnTheme" aria-label="Chuyển nền Sáng / Tối" title="Nền Sáng / Nền Tối"></button>
     <button type="button" class="btn icon soundbtn" id="btnSound" aria-pressed="true" aria-label="Bật / tắt âm thanh giao diện" title="Âm thanh giao diện"></button>
-    <button type="button" class="btn" id="btnPanel" aria-pressed="true" title="Thu gọn / mở bảng điều khiển"></button>
+    <button type="button" class="btn icon" id="btnPanel" aria-pressed="true" aria-label="Cài đặt thông số" title="Cài đặt thông số"></button>
   </div>
-  <div class="school">TRƯỜNG THPT TRẦN QUỐC TOẢN <span>(ĐỒNG THÁP)</span></div>
+  <div class="school"><b>TRƯỜNG THPT TRẦN QUỐC TOẢN</b> <span>(ĐỒNG THÁP)</span></div>
 </header>
 
 <main id="app">
   <section id="stage" class="card" aria-label="Khung thí nghiệm">
     <canvas id="cv2d" aria-label="Mô hình 2D"></canvas>
     <div id="stage3d" hidden></div>
-    <div class="hud" id="hud"></div>
+    <div class="hud" id="hud"><button type="button" class="hx" id="hudX" aria-label="Thu gọn số đo" aria-expanded="true" title="Thu gọn / mở số đo"></button><div class="hc" id="hudC"></div></div>
     <div class="fsbanner" id="fsBanner" hidden>
       <span>Mở Toàn màn hình để quan sát thí nghiệm rõ nhất?</span>
       <button type="button" class="btn sm pri" id="fsYes">Toàn màn hình</button>
@@ -58,6 +58,7 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </section>
   <section id="graphs" aria-label="Đồ thị"></section>
+  <button type="button" id="gtog" aria-expanded="true" aria-label="Thu gọn đồ thị" title="Thu gọn / mở đồ thị"></button>
   <aside id="panel" class="card" aria-label="Bảng điều khiển"></aside>
 </main>
 <script type="module" src="js/main.js"></script>
