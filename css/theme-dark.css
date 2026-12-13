@@ -1,0 +1,25 @@
+/* Nền Tối phẳng sạch #0b1322 */
+[data-theme='dark'] {
+  --page: #070d19;
+  --stage: #0b1322;
+  --surface: #101b30;
+  --surface2: #16233b;
+  --ink: #e8eef8;
+  --ink2: #a9b7cc;
+  --ink3: #6f7f98;
+  --line: #1d2b45;
+  --line2: #2b3c5c;
+  --brand: #e8eef8;
+  --brand-red: #fb7185;
+  --acc: #38bdf8;
+  --acc-ink: #06223a;
+  --acc-soft: #0f3552;
+  --x: #38bdf8;
+  --v: #4ade80;
+  --a: #fb7185;
+  --w: #a78bfa;
+  --wt: #38bdf8;
+  --wd: #4ade80;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px rgba(0, 0, 0, .35);
+}
+[data-theme='dark'] #top h1 b { color: var(--acc); }

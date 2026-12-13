@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thí nghiệm mô phỏng dao động cơ</title>
+<meta name="description" content="Thí nghiệm mô phỏng dao động cơ — Vật lí 11 (KNTT). Trường THPT Trần Quốc Toản (Đồng Tháp).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/theme-dark.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<!-- Three.js chỉ được nạp khi bấm 3D (js/render3d/loader3d.js); mất mạng thì 2D và đồ thị vẫn chạy bình thường -->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header id="top">
+  <h1>THÍ NGHIỆM MÔ PHỎNG DAO ĐỘNG CƠ</h1>
+  <div class="tools">
+    <div class="seg" id="dimSeg" role="group" aria-label="Chế độ hiển thị">
+      <button type="button" data-dim="2d" aria-pressed="true">2D</button>
+      <button type="button" data-dim="3d" aria-pressed="false">3D</button>
+    </div>
+    <div class="seg" id="viewSeg" role="group" aria-label="Góc nhìn 3D" hidden>
+      <button type="button" data-view="tilt" aria-pressed="true">Nghiêng</button>
+      <button type="button" data-view="front" aria-pressed="false">Trước</button>
+      <button type="button" data-view="top" aria-pressed="false">Trên</button>
+    </div>
+    <button type="button" class="btn icon" id="btnTheme" aria-label="Chuyển nền Sáng / Tối" title="Nền Sáng / Nền Tối"></button>
+    <button type="button" class="btn icon soundbtn" id="btnSound" aria-pressed="true" aria-label="Bật / tắt âm thanh giao diện" title="Âm thanh giao diện"></button>
+    <button type="button" class="btn" id="btnPanel" aria-pressed="true" title="Thu gọn / mở bảng điều khiển"></button>
+  </div>
+  <div class="school">TRƯỜNG THPT TRẦN QUỐC TOẢN <span>(ĐỒNG THÁP)</span></div>
+</header>
+
+<main id="app">
+  <section id="stage" class="card" aria-label="Khung thí nghiệm">
+    <canvas id="cv2d" aria-label="Mô hình 2D"></canvas>
+    <div id="stage3d" hidden></div>
+    <div class="hud" id="hud"></div>
+    <div class="fsbanner" id="fsBanner" hidden>
+      <span>Mở Toàn màn hình để quan sát thí nghiệm rõ nhất?</span>
+      <button type="button" class="btn sm pri" id="fsYes">Toàn màn hình</button>
+      <button type="button" class="btn sm" id="fsLater">Để sau</button>
+      <button type="button" class="x" id="fsClose" aria-label="Đóng">✕</button>
+    </div>
+    <div class="dock" id="dock" role="toolbar" aria-label="Điều khiển chạy">
+      <button type="button" id="btnPlay" class="play"></button>
+      <i class="sep"></i>
+      <label title="Tốc độ mô phỏng"><select id="speedSel" aria-label="Tốc độ"></select></label>
+      <i class="sep"></i>
+      <button type="button" id="btnStep"></button>
+      <i class="sep"></i>
+      <button type="button" id="btnReset"></button>
+    </div>
+    <button type="button" class="fsbtn" id="btnFull" aria-label="Toàn màn hình (phím F)" title="Toàn màn hình (F)"></button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </section>
+  <section id="graphs" aria-label="Đồ thị"></section>
+  <aside id="panel" class="card" aria-label="Bảng điều khiển"></aside>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+/* Biến thiết kế (Nền Sáng máy chiếu là mặc định; Nền Tối ở theme-dark.css) */
+:root {
+  --page: #eef2f7;
+  --stage: #f8fafc;
+  --surface: #ffffff;
+  --surface2: #f1f5f9;
+  --ink: #0f172a;
+  --ink2: #475569;
+  --ink3: #94a3b8;
+  --line: #e2e8f0;
+  --line2: #cbd5e1;
+  --brand: #1e3a8a;
+  --brand-red: #dc2626;
+  --acc: #2563eb;
+  --acc-ink: #ffffff;
+  --acc-soft: #dbeafe;
+  --x: #2563eb;
+  --v: #16a34a;
+  --a: #ef4444;
+  --w: #7c3aed;
+  --wt: #2563eb;
+  --wd: #16a34a;
+  --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 10px 28px rgba(15, 23, 42, .06);
+  --r: 14px;
+  --font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --hdr: 58px;
+  --gap: 14px;
+  --panelW: 304px;
+}
