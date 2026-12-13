@@ -35,7 +35,7 @@ export function plotEnergyPos(g, W, H) {
   dashed(g, x, B.t, x, B.b, c.guide, 1.2, [4, 4]);
   g.save(); g.shadowColor = c.wt; g.shadowBlur = 14; dot(g, x, Y(Math.min(Wm, q.Wt * U.mul)), 5.6, c.wt, c.bg, 2.2); g.shadowColor = c.wd; dot(g, x, Y(Math.min(Wm, q.Wd * U.mul)), 5.6, c.wd, c.bg, 2.2); g.restore();
   txt(g, 'W = ' + fx(Wl, U.d) + ' ' + U.unit, B.r - 2, Y(Wl) - 8, c.w, 'right', 12.5, 700);
-  txt(g, sp ? 'Wt(x)' : 'Wt(α)', B.r - 2, Y(wt(xm * mulX)) + 18, c.wt, 'right', 12.5, 700);
-  txt(g, sp ? 'Wđ(x)' : 'Wđ(α)', B.r - 2, Y(Math.max(0, Wl - wt(xm * mulX))) - 8, c.wd, 'right', 12.5, 700);
+  txt(g, sp ? 'Wt(x)' : 'Wt(α)', X(0), Y(Wl * .22) + 4, c.wt, 'center', 12.5, 700);
+  txt(g, sp ? 'Wđ(x)' : 'Wđ(α)', X(0), Y(Wl) + 18, c.wd, 'center', 12.5, 700);
   txt(g, (sp ? 'x = ' : 'α = ') + fsgn(q.x * mulX, sp ? 2 : 1) + ' ' + uX, B.r, B.t - 12, c.ink2, 'right', 12, 600);
 }

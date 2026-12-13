@@ -32,8 +32,8 @@ function build() {
   if (!ids.length) { host.innerHTML = '<div class="card gempty">Chọn đồ thị ở mục “Đồ thị” của bảng điều khiển</div>'; return; }
   for (const id of ids) {
     const el = document.createElement('div'); el.className = 'card gcard'; el.dataset.id = id;
-    el.innerHTML = '<h3></h3><canvas></canvas>'; host.appendChild(el);
-    cards.push({ id, el, h: el.querySelector('h3'), cv: el.querySelector('canvas'), W: 0, H: 0, dpr: 1, title: '' });
+    el.innerHTML = '<h3></h3><span class="live"></span><canvas></canvas>'; host.appendChild(el);
+    cards.push({ id, el, h: el.querySelector('h3'), live: el.querySelector('.live'), cv: el.querySelector('canvas'), W: 0, H: 0, dpr: 1, title: '' });
   }
   layout();
 }
@@ -56,11 +56,11 @@ export function drawGraphs() {
     const [t, sub] = TITLES[c.id](); const k = t + '|' + sub; if (k !== c.title) { c.title = k; c.h.innerHTML = t + (sub ? '<small>· ' + sub + '</small>' : ''); }
     if (!fit(c)) continue;
     const g = c.cv.getContext('2d'); g.setTransform(c.dpr, 0, 0, c.dpr, 0, 0); g.clearRect(0, 0, c.W, c.H);
-    if (c.id === 'kin') plotKinematics(g, c.W, c.H, ['x', 'v', 'a'].filter(k => S.gr[k]), true);
+    if (c.id === 'kin') { const h = plotKinematics(g, c.W, c.H, ['x', 'v', 'a'].filter(k => S.gr[k]), true) || ''; if (h !== c.lh) { c.lh = h; c.live.innerHTML = h; } }
     else if (c.id === 'Wt') plotEnergyTime(g, c.W, c.H);
     else if (c.id === 'Wx') plotEnergyPos(g, c.W, c.H);
     else if (c.id === 'res') plotResonance(g, c.W, c.H);
-    else plotKinematics(g, c.W, c.H, [c.id], false);
+    else { const h = plotKinematics(g, c.W, c.H, [c.id], false) || ''; if (h !== c.lh) { c.lh = h; c.live.innerHTML = h; } }
   }
 }
 new ResizeObserver(() => layout()).observe(host);

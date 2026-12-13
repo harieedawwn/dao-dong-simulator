@@ -111,6 +111,7 @@ input.num { width: 76px; text-align: right; font-variant-numeric: tabular-nums; 
 .dock > * { border: 0; background: transparent; height: 38px; padding: 0 14px; display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
 .dock > button:hover, .dock > label:hover { background: var(--surface2); }
 .dock > * + *::before { content: none; }
+@media (max-width: 1200px) { .dock { max-width: calc(100% - 132px); } .dock > * { padding: 0 8px; gap: 5px; } .dock label { padding: 0 4px 0 8px; } .dock button:not(.play) span { display: none; } }
 .dock .sep { width: 1px; height: 20px; padding: 0; background: var(--line2); border-radius: 0; flex: 0 0 auto; }
 .dock svg { width: 18px; height: 18px; }
 .dock .play { color: var(--acc); }

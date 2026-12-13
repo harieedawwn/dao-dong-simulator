@@ -8,11 +8,12 @@ import { fx, clamp } from '../utils/format.js';
 let lockS = null;
 export function drawSpringH(g, W, H, hit, geom) {
   const c = pal(), p = P();
-  const compact = H < 480, bs = clamp(H * .11, 34, 74), yAx = H - (compact ? 80 : 124), xW = 30, topPad = compact ? 52 : 74;
+  const compact = H < 480, bs = clamp(H * .11, 34, 74); let yAx = H - (compact ? 80 : 124), xW = 30, topPad = compact ? 52 : 74;
   const xO = Math.round(W * .5);
   const free = S.mode === 'free';
   const vecGap = compact ? 62 : 104;
   const circ = S.show.circle && free && (yAx - bs - vecGap - topPad) > 90;
+  if (!circ) { const up = bs + (S.show.vec ? (compact ? 52 : 70) : 16), dn = compact ? 34 : 50; yAx = Math.min(yAx, Math.round((H - (up + dn)) / 2 + up)); }
   const range = Math.max(.06, ref.x * 1.25);
   const sW = (W / 2 - xW - bs / 2 - 80) / range;
   let s = sW, R = 0, cy = 0;

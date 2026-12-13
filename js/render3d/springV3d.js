@@ -29,7 +29,7 @@ export function buildSpringV({ scene, labels, col }) {
   const ox = mkArrow(col.axis); ox.setVec(V3(0, S.down ? -1 : 1, 0), YT - .5); ox.position.set(xa, S.down ? YT - .2 : .3, 0); g.add(ox);
   labels.add(mi('x'), '', V3(xa + .25, yEnd, 0));
   const A = P().A, lines = [[yL0, mi('l', '0'), col.mark], [yO, mi('O'), col.mark]];
-  if (S.mode !== 'forced') lines.push([yO + sg * Uv * -A, mi('−A'), col.x], [yO + sg * Uv * A, mi('+A'), col.x]);
+  if (S.mode !== 'forced') lines.push([yOf(-A), mi('−A'), col.x], [yOf(A), mi('+A'), col.x]);
   for (const [y, t, c] of lines) { g.add(mkLine([V3(-.9, y, -.02), V3(xa + .1, y, -.02)], lineMat(c, .6, true, .08))); labels.add(t, '', V3(xa + .5, y, 0)); }
   const dA = mkArrow(col.axis), dB = mkArrow(col.axis); dA.setVec(V3(0, -1, 0), yL0 - yO - .02); dA.position.set(xa - .55, yL0 - .01, 0); dB.setVec(V3(0, 1, 0), yL0 - yO - .02); dB.position.set(xa - .55, yO + .01, 0); dA.scale.set(1, .5, .5); dB.scale.set(1, .5, .5); g.add(dA, dB);
   labels.add(mi('Δl', '0') + `<span class="vec" style="all:unset"> = ${fx(d0 * 100, 1)} cm</span>`, 'muted', V3(xa - 1.05, (yL0 + yO) / 2, 0));
